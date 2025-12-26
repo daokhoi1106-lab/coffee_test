@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Coffee Roasting Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1e2b4f;
+      color: #000;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 16px;
+    }
+
+    h1 {
+      text-align: center;
+      background: #2f4bff;
+      color: #fff;
+      padding: 10px;
+      font-size: 22px;
+    }
+
+    .section {
+      background: #f0a53a;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    .section h2 {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .label {
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background: #f0a53a;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .result {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Coffee Roasting Calculator</h1>
+
+  <div class="section">
+    <h2>First Crack Time</h2>
+    <div class="row">
+      <input type="number" id="fcMin" placeholder="Minute">
+      <input type="number" id="fcSec" placeholder="Second">
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Development Time Ratio</h2>
+    <div class="row">
+      <input type="number" id="dtr" placeholder="Enter %">
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Total Roast Time</h2>
+    <div class="row">
+      <input type="text" id="totalMin" placeholder="Minute" readonly>
+      <input type="text" id="totalSec" placeholder="Second" readonly>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button onclick="calculate()">RESULT</button>
+    <button onclick="resetPage()">RESET</button>
+  </div>
+
+  <div class="result" id="resultText"></div>
+</div>
+
+<script>
+  function calculate() {
+    const fcMin = Number(document.getElementById("fcMin").value);
+    const fcSec = Number(document.getElementById("fcSec").value);
+    const dtrPercent = Number(document.getElementById("dtr").value);
+
+    if (isNaN(fcMin) || isNaN(fcSec) || isNaN(dtrPercent)) {
+      alert("Please enter all values");
+      return;
+    }
+
+    const firstCrackSeconds = fcMin * 60 + fcSec;
+    const dtr = dtrPercent / 100;
+
+    if (dtr >= 1) {
+      alert("Development ratio must be less than 100%");
+      return;
+    }
+
+    const totalSeconds = firstCrackSeconds / (1 - dtr);
+
+    const totalMin = Math.floor(totalSeconds / 60);
+    const totalSec = Math.round(totalSeconds % 60);
+
+    document.getElementById("totalMin").value = totalMin;
+    document.getElementById("totalSec").value = totalSec;
+
+    document.getElementById("resultText").textContent =
+      `Total Roast Time: ${totalMin} min ${totalSec} sec`;
+  }
+
+  function resetPage() {
+    document.getElementById("fcMin").value = "";
+    document.getElementById("fcSec").value = "";
+    document.getElementById("dtr").value = "";
+    document.getElementById("totalMin").value = "";
+    document.getElementById("totalSec").value = "";
+    document.getElementById("resultText").textContent = "";
+  }
+</script>
+
+</body>
+</html>
